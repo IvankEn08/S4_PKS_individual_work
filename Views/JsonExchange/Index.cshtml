@@ -1,0 +1,67 @@
+@model JsonExchangeViewModel
+@{
+    ViewData["Title"] = "JSON";
+    var customers = ViewBag.Customers as SelectList;
+    var products = ViewBag.Products as SelectList;
+}
+
+<div class="page-head">
+    <h1>Импорт и экспорт JSON</h1>
+</div>
+
+@if (TempData["Message"] is string message)
+{
+    <div class="alert alert-success">@message</div>
+}
+@if (TempData["Error"] is string error)
+{
+    <div class="alert alert-warning">@error</div>
+}
+
+<div class="surface mb-3">
+    <h2 class="h5">Экспорт</h2>
+    <form asp-action="Export" method="get">
+        <div class="form-grid">
+            <div>
+                <label asp-for="StartDate" class="form-label"></label>
+                <input asp-for="StartDate" class="form-control" />
+            </div>
+            <div>
+                <label asp-for="EndDate" class="form-label"></label>
+                <input asp-for="EndDate" class="form-control" />
+            </div>
+            <div>
+                <label asp-for="CustomerId" class="form-label"></label>
+                <select asp-for="CustomerId" asp-items="customers" class="form-select">
+                    <option value="">Все покупатели</option>
+                </select>
+            </div>
+            <div>
+                <label asp-for="ProductId" class="form-label"></label>
+                <select asp-for="ProductId" asp-items="products" class="form-select">
+                    <option value="">Все товары</option>
+                </select>
+            </div>
+            <div>
+                <label asp-for="IsWholesaleSale" class="form-label"></label>
+                <select asp-for="IsWholesaleSale" class="form-select">
+                    <option value="">Все</option>
+                    <option value="true">Оптовая</option>
+                    <option value="false">Розничная</option>
+                </select>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary mt-3">Экспортировать</button>
+    </form>
+</div>
+
+<div class="surface">
+    <h2 class="h5">Импорт</h2>
+    <form asp-action="Import" method="post" enctype="multipart/form-data">
+        <div class="mb-3">
+            <label for="jsonFile" class="form-label">JSON-файл</label>
+            <input id="jsonFile" name="jsonFile" type="file" accept="application/json,.json" class="form-control" />
+        </div>
+        <button type="submit" class="btn btn-primary">Импортировать</button>
+    </form>
+</div>

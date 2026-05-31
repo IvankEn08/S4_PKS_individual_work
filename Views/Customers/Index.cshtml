@@ -1,0 +1,44 @@
+@model List<Customer>
+@{
+    ViewData["Title"] = "Покупатели";
+}
+
+<div class="page-head">
+    <h1>Покупатели</h1>
+</div>
+
+<div class="toolbar">
+    <a class="btn btn-primary" asp-action="Create">Добавить покупателя</a>
+</div>
+
+<table class="table table-bordered table-hover align-middle">
+    <thead>
+        <tr>
+            <th>Код</th>
+            <th>Наименование</th>
+            <th>Телефон</th>
+            <th>Контактное лицо</th>
+            <th>Адрес</th>
+            <th class="actions"></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.Name</td>
+                <td>@item.Phone</td>
+                <td>@item.ContactPerson</td>
+                <td>@item.Address</td>
+                <td class="actions">
+                    <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@item.Id">Изменить</a>
+                    @if (User.IsInRole(AppRoles.Admin))
+                    {
+                        <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@item.Id">Удалить</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

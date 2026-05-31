@@ -1,0 +1,13 @@
+@model Sale
+@{
+    ViewData["Title"] = "Удалить сделку";
+}
+
+<div class="surface">
+    <h1 class="h4">Удалить сделку №@Model.Id</h1>
+    <p>Покупатель: <strong>@Model.Customer!.Name</strong>, дата: @Model.SaleDate.ToString("dd.MM.yyyy").</p>
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+        <button type="submit" class="btn btn-danger">Удалить</button>
+        <a class="btn btn-outline-secondary" asp-action="Index">Отмена</a>
+    </form>
+</div>

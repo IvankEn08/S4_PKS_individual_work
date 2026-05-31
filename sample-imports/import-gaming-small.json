@@ -1,0 +1,92 @@
+{
+  "ExportedAt": "2026-05-31T12:00:00Z",
+  "Filters": {
+    "StartDate": null,
+    "EndDate": null,
+    "CustomerId": null,
+    "ProductId": null,
+    "IsWholesaleSale": null
+  },
+  "Customers": [
+    {
+      "CustomerCode": 0,
+      "Name": "Костян",
+      "Phone": "+7 901 444-55-66",
+      "ContactPerson": "Костян",
+      "Address": "заберет сам, если не забудет",
+      "Sales": [
+        {
+          "SaleCode": 0,
+          "SaleDate": "2026-05-28T00:00:00",
+          "IsWholesaleSale": false,
+          "DiscountPercent": 2,
+          "Subtotal": 12100,
+          "DiscountAmount": 242,
+          "TotalAmount": 11858,
+          "Items": [
+            {
+              "ProductCode": 0,
+              "ProductName": "Коврик",
+              "WholesalePrice": 700,
+              "RetailPrice": 1100,
+              "Description": "Большой, мышка ездит нормально, стол не царапает.",
+              "Quantity": 2,
+              "UnitPrice": 1100,
+              "LineTotal": 2200
+            },
+            {
+              "ProductCode": 0,
+              "ProductName": "Геймпад",
+              "WholesalePrice": 3300,
+              "RetailPrice": 4950,
+              "Description": "В руках лежит норм, стики не бешеные.",
+              "Quantity": 2,
+              "UnitPrice": 4950,
+              "LineTotal": 9900
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "CustomerCode": 0,
+      "Name": "Лёха",
+      "Phone": "+7 901 555-66-77",
+      "ContactPerson": "Лёха",
+      "Address": "оставить у охраны",
+      "Sales": [
+        {
+          "SaleCode": 0,
+          "SaleDate": "2026-05-29T00:00:00",
+          "IsWholesaleSale": false,
+          "DiscountPercent": 5.5,
+          "Subtotal": 15100,
+          "DiscountAmount": 830.5,
+          "TotalAmount": 14269.5,
+          "Items": [
+            {
+              "ProductCode": 0,
+              "ProductName": "Колонки",
+              "WholesalePrice": 2600,
+              "RetailPrice": 3900,
+              "Description": "Орут бодро, соседям лучше не включать ночью.",
+              "Quantity": 3,
+              "UnitPrice": 3900,
+              "LineTotal": 11700
+            },
+            {
+              "ProductCode": 0,
+              "ProductName": "Флешка",
+              "WholesalePrice": 900,
+              "RetailPrice": 1700,
+              "Description": "Файлы кидает, корпус не разваливается.",
+              "Quantity": 2,
+              "UnitPrice": 1700,
+              "LineTotal": 3400
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

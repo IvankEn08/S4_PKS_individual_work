@@ -1,0 +1,24 @@
+@model Product
+
+<div class="form-grid">
+    <div>
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    <div>
+        <label asp-for="WholesalePrice" class="form-label"></label>
+        <input asp-for="WholesalePrice" class="form-control" />
+        <span asp-validation-for="WholesalePrice" class="text-danger"></span>
+    </div>
+    <div>
+        <label asp-for="RetailPrice" class="form-label"></label>
+        <input asp-for="RetailPrice" class="form-control" />
+        <span asp-validation-for="RetailPrice" class="text-danger"></span>
+    </div>
+</div>
+<div class="mt-3">
+    <label asp-for="Description" class="form-label"></label>
+    <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+    <span asp-validation-for="Description" class="text-danger"></span>
+</div>

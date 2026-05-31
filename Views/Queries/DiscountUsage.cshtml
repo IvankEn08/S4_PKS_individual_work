@@ -1,0 +1,54 @@
+@model DiscountUsageViewModel
+@{
+    ViewData["Title"] = "Сделки со скидками";
+}
+
+<div class="page-head">
+    <h1>Сделки со скидками</h1>
+</div>
+
+<div class="surface mb-3">
+    <form asp-action="DiscountUsage" method="get" class="form-grid">
+        <div>
+            <label asp-for="StartDate" class="form-label"></label>
+            <input asp-for="StartDate" class="form-control" />
+        </div>
+        <div>
+            <label asp-for="EndDate" class="form-label"></label>
+            <input asp-for="EndDate" class="form-control" />
+        </div>
+        <div>
+            <label asp-for="MinDiscountPercent" class="form-label"></label>
+            <input asp-for="MinDiscountPercent" class="form-control" />
+        </div>
+        <div class="d-flex align-items-end">
+            <button type="submit" class="btn btn-primary">Выполнить</button>
+        </div>
+    </form>
+</div>
+
+<table class="table table-bordered table-hover align-middle">
+    <thead>
+        <tr>
+            <th>Сделка</th>
+            <th>Дата</th>
+            <th>Покупатель</th>
+            <th class="number">Скидка, %</th>
+            <th class="money">Сумма скидки</th>
+            <th class="money">Итого</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Results)
+        {
+            <tr>
+                <td>@item.SaleId</td>
+                <td>@item.SaleDate.ToString("dd.MM.yyyy")</td>
+                <td>@item.CustomerName</td>
+                <td class="number">@item.DiscountPercent.ToString("N2")</td>
+                <td class="money">@item.DiscountAmount.ToString("N2")</td>
+                <td class="money">@item.TotalAmount.ToString("N2")</td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,52 @@
+@model CustomerTotalsViewModel
+@{
+    ViewData["Title"] = "Итоги по покупателям";
+}
+
+<div class="page-head">
+    <h1>Итоги по покупателям</h1>
+</div>
+
+<div class="surface mb-3">
+    <form asp-action="CustomerTotals" method="get" class="form-grid">
+        <div>
+            <label asp-for="StartDate" class="form-label"></label>
+            <input asp-for="StartDate" class="form-control" />
+        </div>
+        <div>
+            <label asp-for="EndDate" class="form-label"></label>
+            <input asp-for="EndDate" class="form-control" />
+        </div>
+        <div>
+            <label asp-for="MinAmount" class="form-label"></label>
+            <input asp-for="MinAmount" class="form-control" />
+        </div>
+        <div class="d-flex align-items-end">
+            <button type="submit" class="btn btn-primary">Выполнить</button>
+        </div>
+    </form>
+</div>
+
+<table class="table table-bordered table-hover align-middle">
+    <thead>
+        <tr>
+            <th>Покупатель</th>
+            <th>Телефон</th>
+            <th class="number">Сделок</th>
+            <th class="number">Количество</th>
+            <th class="money">Сумма</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Results)
+        {
+            <tr>
+                <td>@item.CustomerName</td>
+                <td>@item.Phone</td>
+                <td class="number">@item.SalesCount</td>
+                <td class="number">@item.Quantity</td>
+                <td class="money">@item.TotalAmount.ToString("N2")</td>
+            </tr>
+        }
+    </tbody>
+</table>

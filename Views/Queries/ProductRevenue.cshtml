@@ -1,0 +1,51 @@
+@model ProductRevenueViewModel
+@{
+    ViewData["Title"] = "Выручка по товарам";
+    var products = ViewBag.Products as SelectList;
+}
+
+<div class="page-head">
+    <h1>Выручка по товарам</h1>
+</div>
+
+<div class="surface mb-3">
+    <form asp-action="ProductRevenue" method="get" class="form-grid">
+        <div>
+            <label asp-for="ProductId" class="form-label"></label>
+            <select asp-for="ProductId" asp-items="products" class="form-select">
+                <option value="">Все товары</option>
+            </select>
+        </div>
+        <div>
+            <label asp-for="StartDate" class="form-label"></label>
+            <input asp-for="StartDate" class="form-control" />
+        </div>
+        <div>
+            <label asp-for="EndDate" class="form-label"></label>
+            <input asp-for="EndDate" class="form-control" />
+        </div>
+        <div class="d-flex align-items-end">
+            <button type="submit" class="btn btn-primary">Выполнить</button>
+        </div>
+    </form>
+</div>
+
+<table class="table table-bordered table-hover align-middle">
+    <thead>
+        <tr>
+            <th>Товар</th>
+            <th class="number">Количество</th>
+            <th class="money">Выручка</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Results)
+        {
+            <tr>
+                <td>@item.ProductName</td>
+                <td class="number">@item.Quantity</td>
+                <td class="money">@item.Revenue.ToString("N2")</td>
+            </tr>
+        }
+    </tbody>
+</table>

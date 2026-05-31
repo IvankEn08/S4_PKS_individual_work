@@ -1,0 +1,61 @@
+@model SalesByPeriodViewModel
+@{
+    ViewData["Title"] = "Сделки за период";
+    var customers = ViewBag.Customers as SelectList;
+}
+
+<div class="page-head">
+    <h1>Сделки за период</h1>
+</div>
+
+<div class="surface mb-3">
+    <form asp-action="SalesByPeriod" method="get" class="form-grid">
+        <div>
+            <label asp-for="StartDate" class="form-label"></label>
+            <input asp-for="StartDate" class="form-control" />
+        </div>
+        <div>
+            <label asp-for="EndDate" class="form-label"></label>
+            <input asp-for="EndDate" class="form-control" />
+        </div>
+        <div>
+            <label asp-for="CustomerId" class="form-label"></label>
+            <select asp-for="CustomerId" asp-items="customers" class="form-select">
+                <option value="">Все покупатели</option>
+            </select>
+        </div>
+        <div class="d-flex align-items-end">
+            <button type="submit" class="btn btn-primary">Выполнить</button>
+        </div>
+    </form>
+</div>
+
+<table class="table table-bordered table-hover align-middle">
+    <thead>
+        <tr>
+            <th>Код</th>
+            <th>Дата</th>
+            <th>Покупатель</th>
+            <th>Тип</th>
+            <th class="number">Количество</th>
+            <th class="money">До скидки</th>
+            <th class="number">Скидка, %</th>
+            <th class="money">Итого</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Results)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.SaleDate.ToString("dd.MM.yyyy")</td>
+                <td>@item.CustomerName</td>
+                <td>@(item.IsWholesaleSale ? "Оптовая" : "Розничная")</td>
+                <td class="number">@item.TotalQuantity</td>
+                <td class="money">@item.Subtotal.ToString("N2")</td>
+                <td class="number">@item.DiscountPercent.ToString("N2")</td>
+                <td class="money">@item.TotalAmount.ToString("N2")</td>
+            </tr>
+        }
+    </tbody>
+</table>

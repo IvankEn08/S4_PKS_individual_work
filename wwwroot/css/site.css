@@ -1,0 +1,96 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  background: #f6f7f9;
+  color: #1f2933;
+  margin-bottom: 40px;
+}
+
+.container {
+  max-width: 1180px;
+}
+
+.page-head {
+  margin-bottom: 1rem;
+}
+
+.page-head h1 {
+  font-size: 1.65rem;
+  margin-bottom: .25rem;
+}
+
+.page-head p {
+  color: #607080;
+  margin: 0;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-bottom: 1rem;
+}
+
+.surface,
+.metric {
+  background: #fff;
+  border: 1px solid #dde3ea;
+  border-radius: 6px;
+  padding: 1rem;
+}
+
+.metric span {
+  color: #607080;
+  display: block;
+  font-size: .9rem;
+}
+
+.metric strong {
+  display: block;
+  font-size: 1.5rem;
+}
+
+.table {
+  background: #fff;
+}
+
+.form-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.money,
+.number {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.actions {
+  white-space: nowrap;
+}
+
+.validation-summary-errors ul {
+  margin-bottom: 0;
+}

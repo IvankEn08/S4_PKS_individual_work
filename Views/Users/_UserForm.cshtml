@@ -1,0 +1,22 @@
+@model UserFormViewModel
+@{
+    var roles = ViewBag.Roles as SelectList;
+}
+
+<div class="form-grid">
+    <div>
+        <label asp-for="UserName" class="form-label"></label>
+        <input asp-for="UserName" class="form-control" />
+        <span asp-validation-for="UserName" class="text-danger"></span>
+    </div>
+    <div>
+        <label asp-for="Password" class="form-label"></label>
+        <input asp-for="Password" class="form-control" autocomplete="new-password" />
+        <span asp-validation-for="Password" class="text-danger"></span>
+    </div>
+    <div>
+        <label asp-for="Role" class="form-label"></label>
+        <select asp-for="Role" asp-items="roles" class="form-select"></select>
+        <span asp-validation-for="Role" class="text-danger"></span>
+    </div>
+</div>

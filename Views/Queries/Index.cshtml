@@ -1,0 +1,15 @@
+@{
+    ViewData["Title"] = "Запросы";
+}
+
+<div class="page-head">
+    <h1>Запросы</h1>
+</div>
+
+<div class="list-group">
+    <a class="list-group-item list-group-item-action" asp-action="SalesByPeriod">Сделки за период по покупателю</a>
+    <a class="list-group-item list-group-item-action" asp-action="ProductRevenue">Выручка по товарам за период</a>
+    <a class="list-group-item list-group-item-action" asp-action="CustomersByProduct">Покупатели выбранного товара</a>
+    <a class="list-group-item list-group-item-action" asp-action="DiscountUsage">Сделки со скидками</a>
+    <a class="list-group-item list-group-item-action" asp-action="CustomerTotals">Итоги продаж по покупателям</a>
+</div>

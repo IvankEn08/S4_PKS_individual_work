@@ -1,0 +1,24 @@
+@model DiscountRule
+
+<div class="form-grid">
+    <div>
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    <div>
+        <label asp-for="MinQuantity" class="form-label"></label>
+        <input asp-for="MinQuantity" class="form-control" />
+        <span asp-validation-for="MinQuantity" class="text-danger"></span>
+    </div>
+    <div>
+        <label asp-for="MinAmount" class="form-label"></label>
+        <input asp-for="MinAmount" class="form-control" />
+        <span asp-validation-for="MinAmount" class="text-danger"></span>
+    </div>
+    <div>
+        <label asp-for="DiscountPercent" class="form-label"></label>
+        <input asp-for="DiscountPercent" class="form-control" />
+        <span asp-validation-for="DiscountPercent" class="text-danger"></span>
+    </div>
+</div>

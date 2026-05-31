@@ -1,0 +1,40 @@
+@{
+    ViewData["Title"] = "Главная";
+}
+
+<div class="page-head">
+    <h1>Главная</h1>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="metric">
+            <span>Товары</span>
+            <strong>@ViewBag.ProductsCount</strong>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="metric">
+            <span>Покупатели</span>
+            <strong>@ViewBag.CustomersCount</strong>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="metric">
+            <span>Сделки</span>
+            <strong>@ViewBag.SalesCount</strong>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="metric">
+            <span>Выручка</span>
+            <strong>@(((decimal)ViewBag.TotalRevenue).ToString("N2"))</strong>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex gap-2 flex-wrap">
+    <a class="btn btn-primary" asp-controller="Sales" asp-action="Create">Новая сделка</a>
+    <a class="btn btn-outline-primary" asp-controller="Queries" asp-action="Index">Открыть запросы</a>
+    <a class="btn btn-outline-secondary" asp-controller="JsonExchange" asp-action="Index">Импорт и экспорт JSON</a>
+</div>
